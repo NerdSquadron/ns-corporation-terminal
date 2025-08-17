@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0 0% 4%);
+  --foreground: hsl(0 0% 90%);
+  --card: hsl(0 0% 7%);
+  --card-foreground: hsl(0 0% 90%);
+  --popover: hsl(0 0% 4%);
+  --popover-foreground: hsl(0 0% 90%);
+  --primary: hsl(16 100% 60%);
+  --primary-foreground: hsl(0 0% 0%);
+  --secondary: hsl(0 0% 10%);
+  --secondary-foreground: hsl(0 0% 90%);
+  --muted: hsl(0 0% 15%);
+  --muted-foreground: hsl(0 0% 65%);
+  --accent: hsl(0 0% 10%);
+  --accent-foreground: hsl(16 100% 60%);
+  --destructive: hsl(0 100% 50%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(0 0% 16%);
+  --input: hsl(0 0% 10%);
+  --ring: hsl(16 100% 60%);
+  --chart-1: hsl(16 100% 60%);
+  --chart-2: hsl(120 100% 36%);
+  --chart-3: hsl(42 93% 56%);
+  --chart-4: hsl(147 79% 42%);
+  --chart-5: hsl(341 75% 51%);
+  --sidebar: hsl(0 0% 7%);
+  --sidebar-foreground: hsl(0 0% 90%);
+  --sidebar-primary: hsl(16 100% 60%);
+  --sidebar-primary-foreground: hsl(0 0% 0%);
+  --sidebar-accent: hsl(0 0% 10%);
+  --sidebar-accent-foreground: hsl(16 100% 60%);
+  --sidebar-border: hsl(0 0% 16%);
+  --sidebar-ring: hsl(16 100% 60%);
+  --font-sans: 'Inter', 'Open Sans', sans-serif;
+  --font-serif: 'Georgia', serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --radius: 0.5rem;
+  
+  /* N|S Corporation Terminal Colors */
+  --terminal-black: hsl(0 0% 4%);
+  --terminal-dark: hsl(0 0% 7%);
+  --terminal-gray: hsl(0 0% 10%);
+  --terminal-lighter: hsl(0 0% 12%);
+  --terminal-border: hsl(0 0% 16%);
+  --corp-orange: hsl(16 100% 60%);
+  --corp-orange-light: hsl(16 100% 65%);
+  --corp-orange-bright: hsl(16 100% 50%);
+  --terminal-green: hsl(120 100% 50%);
+  --terminal-red: hsl(0 100% 50%);
+  --terminal-blue: hsl(200 100% 60%);
+  --terminal-text: hsl(0 0% 90%);
+  --terminal-muted: hsl(0 0% 65%);
+}
+
+.dark {
+  --background: hsl(0 0% 4%);
+  --foreground: hsl(0 0% 90%);
+  --card: hsl(0 0% 7%);
+  --card-foreground: hsl(0 0% 90%);
+  --popover: hsl(0 0% 4%);
+  --popover-foreground: hsl(0 0% 90%);
+  --primary: hsl(16 100% 60%);
+  --primary-foreground: hsl(0 0% 0%);
+  --secondary: hsl(0 0% 10%);
+  --secondary-foreground: hsl(0 0% 90%);
+  --muted: hsl(0 0% 15%);
+  --muted-foreground: hsl(0 0% 65%);
+  --accent: hsl(0 0% 10%);
+  --accent-foreground: hsl(16 100% 60%);
+  --destructive: hsl(0 100% 50%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(0 0% 16%);
+  --input: hsl(0 0% 10%);
+  --ring: hsl(16 100% 60%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-terminal-black text-terminal-text;
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .terminal-window {
+    background: linear-gradient(135deg, var(--terminal-black) 0%, var(--terminal-dark) 100%);
+    border: 2px solid var(--terminal-border);
+    box-shadow: 0 0 30px rgba(255, 107, 53, 0.1);
+  }
+  
+  .tab-active {
+    background: linear-gradient(135deg, var(--corp-orange) 0%, var(--corp-orange-light) 100%);
+    color: var(--terminal-black);
+  }
+  
+  .terminal-input {
+    background: rgba(26, 26, 26, 0.8);
+    border: 1px solid var(--terminal-border);
+    transition: all 0.3s ease;
+  }
+  
+  .terminal-input:focus {
+    border-color: var(--corp-orange);
+    box-shadow: 0 0 0 2px rgba(255, 107, 53, 0.2);
+  }
+  
+  .status-online { color: var(--terminal-green); }
+  .status-busy { color: var(--corp-orange-light); }
+  .status-offline { color: var(--terminal-red); }
+  .rank-overseer { color: var(--corp-orange-bright); }
+  .rank-executive { color: var(--corp-orange); }
+  .rank-admin { color: var(--terminal-blue); }
+  .rank-worker { color: var(--terminal-muted); }
+}
+
+@layer utilities {
+  .animate-blink {
+    animation: blink 1s linear infinite;
+  }
+  
+  .animate-terminal-glow {
+    animation: terminal-glow 2s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+@keyframes terminal-glow {
+  0% { box-shadow: 0 0 5px rgba(255, 107, 53, 0.5); }
+  100% { box-shadow: 0 0 20px rgba(255, 107, 53, 0.8); }
+}
